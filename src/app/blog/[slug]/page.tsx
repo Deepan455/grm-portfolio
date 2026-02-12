@@ -19,12 +19,12 @@ export async function generateMetadata({ params }: Props) {
 
     if (!post) {
         return {
-            title: 'Post Not Found | Garima Bhandari',
+            title: 'Post Not Found | Shekhar Khadka',
         };
     }
 
     return {
-        title: post.seoTitle || `${post.title} | Garima Bhandari`,
+        title: post.seoTitle || `${post.title} | Shekhar Khadka`,
         description: post.seoDescription || post.excerpt,
     };
 }

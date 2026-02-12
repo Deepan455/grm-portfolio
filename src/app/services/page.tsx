@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 export const metadata = {
-    title: "Services | Garima Bhandari",
+    title: "Services | Shekhar Khadka",
     description: "Comprehensive SEO, Content Writing, and Digital Marketing services designed to elevate your brand.",
 };
 

@@ -2,8 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 
 export const metadata = {
-    title: "About Garima Bhandari | SEO & Digital Strategy",
-    description: "Learn about Garima Bhandari's journey, philosophy, and experience in SEO, Content Writing, and Quality Assurance.",
+    title: "About Shekhar Khadka | SEO & Digital Strategy",
+    description: "Learn about Shekhar Khadka's journey, philosophy, and experience in SEO, Content Writing, and Quality Assurance.",
 };
 
 export default function AboutPage() {
@@ -30,8 +30,8 @@ export default function AboutPage() {
                         <div className="lg:col-span-5 mb-12 lg:mb-0 relative">
                             <div className="aspect-[4/5] bg-slate-200 dark:bg-zinc-800 rounded-2xl overflow-hidden flex items-center justify-center border border-slate-300 dark:border-zinc-700 shadow-xl rotate-2 hover:rotate-0 transition-transform duration-500">
                                 <Image
-                                    src="/avatar.png"
-                                    alt="Garima Bhandari Avatar"
+                                    src="/male_avatar.jpg"
+                                    alt="Shekhar Khadka Avatar"
                                     width={500}
                                     height={625}
                                     className="w-full h-full object-cover"

@@ -4,7 +4,7 @@ import dbConnect from '@/lib/db';
 import Post, { IPost } from '@/models/Post';
 
 export const metadata = {
-    title: "Blog | Garima Bhandari",
+    title: "Blog | Shekhar Khadka",
     description: "Insights on SEO, content strategy, and digital growth.",
 };
 
