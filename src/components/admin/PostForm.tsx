@@ -17,8 +17,8 @@ interface PostFormProps {
         excerpt: string;
         content: string;
         coverImage: string;
-        seoTitle?: string;
-        seoDescription?: string;
+        seoTitle?: string | null;
+        seoDescription?: string | null;
     };
     submitLabel: string;
 }
@@ -109,7 +109,7 @@ export default function PostForm({ action, initialData, submitLabel }: PostFormP
                         type="text"
                         name="seoTitle"
                         id="seoTitle"
-                        defaultValue={initialData?.seoTitle}
+                        defaultValue={initialData?.seoTitle ?? ''}
                         placeholder="Custom title tag"
                         className="w-full rounded-md border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-4 py-2 text-slate-900 dark:text-white focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
                     />
@@ -122,7 +122,7 @@ export default function PostForm({ action, initialData, submitLabel }: PostFormP
                         type="text"
                         name="seoDescription"
                         id="seoDescription"
-                        defaultValue={initialData?.seoDescription}
+                        defaultValue={initialData?.seoDescription ?? ''}
                         placeholder="Custom meta description"
                         className="w-full rounded-md border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 px-4 py-2 text-slate-900 dark:text-white focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
                     />

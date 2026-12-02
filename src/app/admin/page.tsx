@@ -1,17 +1,10 @@
 import Link from 'next/link';
-import dbConnect from '@/lib/db';
-import Post, { IPost } from '@/models/Post';
+import { getPosts, type PostRecord } from '@/lib/posts';
 import { deletePost } from '@/actions/post';
 import { logout } from '@/actions/auth';
 
 // Force dynamic rendering
 export const dynamic = 'force-dynamic';
-
-async function getPosts() {
-    await dbConnect();
-    const posts = await Post.find({}).sort({ date: -1 }).lean();
-    return JSON.parse(JSON.stringify(posts));
-}
 
 export default async function AdminPage() {
     const posts = await getPosts();
@@ -50,8 +43,8 @@ export default async function AdminPage() {
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-100 dark:divide-zinc-800">
-                            {posts.map((post: IPost) => (
-                                <tr key={(post._id as unknown) as string} className="hover:bg-slate-50 dark:hover:bg-zinc-800/30 transition-colors">
+                            {posts.map((post: PostRecord) => (
+                                <tr key={post.id} className="hover:bg-slate-50 dark:hover:bg-zinc-800/30 transition-colors">
                                     <td className="p-4 font-medium text-slate-900 dark:text-white">{post.title}</td>
                                     <td className="p-4 text-slate-600 dark:text-zinc-400">{post.author}</td>
                                     <td className="p-4 text-slate-600 dark:text-zinc-400">
@@ -60,12 +53,12 @@ export default async function AdminPage() {
                                     <td className="p-4 text-right">
                                         <div className="flex justify-end gap-3">
                                             <Link
-                                                href={`/admin/posts/${post._id}`}
+                                                href={`/admin/posts/${post.id}`}
                                                 className="text-blue-600 hover:text-blue-800 font-medium"
                                             >
                                                 Edit
                                             </Link>
-                                            <form action={deletePost.bind(null, (post._id as unknown) as string)}>
+                                            <form action={deletePost.bind(null, String(post.id))}>
                                                 <button
                                                     type="submit"
                                                     className="text-red-600 hover:text-red-800 font-medium"

@@ -1,8 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import dbConnect from "@/lib/db";
-import Post, { IPost } from "@/models/Post";
+import { getPostBySlug } from "@/lib/posts";
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
@@ -14,8 +13,7 @@ interface Props {
 
 export async function generateMetadata({ params }: Props) {
     const { slug } = await params;
-    await dbConnect();
-    const post = await Post.findOne({ slug }).select('title excerpt seoTitle seoDescription').lean();
+    const post = getPostBySlug(slug);
 
     if (!post) {
         return {
@@ -31,9 +29,7 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function BlogPostPage({ params }: Props) {
     const { slug } = await params;
-    await dbConnect();
-
-    const post = await Post.findOne({ slug }).lean() as IPost | null;
+    const post = getPostBySlug(slug);
 
     if (!post) {
         notFound();

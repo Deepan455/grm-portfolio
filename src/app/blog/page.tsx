@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import dbConnect from '@/lib/db';
-import Post, { IPost } from '@/models/Post';
+import { getPosts, type PostRecord } from '@/lib/posts';
 
 export const metadata = {
     title: "Blog | Shekhar Khadka",
@@ -11,21 +10,8 @@ export const metadata = {
 // Force dynamic rendering since we are fetching from DB
 export const dynamic = 'force-dynamic';
 
-async function getPosts() {
-    await dbConnect();
-    // Using lean() for better performance as we just need plain JS objects
-    // We need to ensure we have a valid result and default to empty array if something goes wrong
-    try {
-        const posts = await Post.find({}).sort({ date: -1 }).lean();
-        return JSON.parse(JSON.stringify(posts)); // Serializable for Server Components
-    } catch (error) {
-        console.error("Failed to fetch posts:", error);
-        return [];
-    }
-}
-
 export default async function BlogPage() {
-    const posts = await getPosts();
+    const posts = getPosts();
 
     return (
         <div className="bg-white dark:bg-zinc-950 min-h-screen transition-colors duration-300 pt-32 pb-16">
@@ -51,9 +37,9 @@ export default async function BlogPage() {
                     </div>
                 ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        {posts.map((post: IPost) => (
+                        {posts.map((post: PostRecord) => (
                             <article
-                                key={post._id as unknown as string}
+                                key={post.id}
                                 className="group relative bg-card rounded-2xl overflow-hidden border border-border shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col h-full hover:-translate-y-1"
                             >
                                 <Link href={`/blog/${post.slug}`} className="block relative aspect-video overflow-hidden">

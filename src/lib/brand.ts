@@ -46,11 +46,12 @@ export const brand = {
   // Navigation
   navigation: [
     { name: "Home", href: "/" },
-    { name: "Ventures", href: "/work" },
+    // { name: "Ventures", href: "/work" },
+    { name: "Businesses", href: "/businesses" },
     { name: "Products", href: "/products" },
     { name: "Services", href: "/services" },
     { name: "About", href: "/about" },
-    { name: "Insights", href: "/insights" },
+    // { name: "Insights", href: "/insights" },
     { name: "Contact", href: "/contact" },
   ],
 

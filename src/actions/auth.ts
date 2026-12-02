@@ -3,15 +3,21 @@
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 
-const ADMIN_USER = 'admin';
-const ADMIN_PASS = 'Genz@2000'; // In a real app, use environment variables
 const SESSION_COOKIE_NAME = 'admin_session';
 
 export async function login(prevState: { error?: string } | undefined, formData: FormData) {
+    const adminUser = process.env.ADMIN_USER;
+    const adminPass = process.env.ADMIN_PASS;
+
+    if (!adminUser || !adminPass) {
+        console.error('Admin login is not configured: ADMIN_USER and ADMIN_PASS are required.');
+        return { error: 'Admin login is not configured. Set ADMIN_USER and ADMIN_PASS in .env.local.' };
+    }
+
     const username = formData.get('username') as string;
     const password = formData.get('password') as string;
 
-    if (username === ADMIN_USER && password === ADMIN_PASS) {
+    if (username === adminUser && password === adminPass) {
         (await cookies()).set(SESSION_COOKIE_NAME, 'true', {
             httpOnly: true,
             secure: process.env.NODE_ENV === 'production',

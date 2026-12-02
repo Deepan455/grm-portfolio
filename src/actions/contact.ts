@@ -1,29 +1,34 @@
 'use server';
 
-import dbConnect from '@/lib/db';
-import Message from '@/models/Message';
+import { createMessage } from '@/lib/messages';
 import { sendEmail } from '@/lib/email';
 
 export async function submitContactForm(prevState: { error?: string; success?: string } | undefined, formData: FormData) {
-    await dbConnect();
+    const firstName = formData.get('firstName')?.toString() ?? '';
+    const lastName = formData.get('lastName')?.toString() ?? '';
+    const email = formData.get('email')?.toString() ?? '';
+    const subject = formData.get('subject')?.toString() ?? '';
+    const message = formData.get('message')?.toString() ?? '';
 
-    const firstName = formData.get('firstName') as string;
-    const lastName = formData.get('lastName') as string;
-    const email = formData.get('email') as string;
-    const subject = formData.get('subject') as string;
-    const message = formData.get('message') as string;
+    const normalizedFirstName = firstName.trim();
+    const normalizedLastName = lastName.trim();
+    const normalizedEmail = email.trim();
+    const normalizedSubject = subject.trim();
 
-    // Basic validation
-    if (!firstName || !email || !message) {
+    if (!normalizedFirstName || !normalizedEmail || !message.trim()) {
         return { error: 'Please fill in all required fields.' };
     }
 
+    if (!/^\S+@\S+\.\S+$/.test(normalizedEmail)) {
+        return { error: 'Please use a valid email address.' };
+    }
+
     try {
-        await Message.create({
-            firstName,
-            lastName,
-            email,
-            subject,
+        createMessage({
+            firstName: normalizedFirstName,
+            lastName: normalizedLastName,
+            email: normalizedEmail,
+            subject: normalizedSubject,
             message,
         });
 

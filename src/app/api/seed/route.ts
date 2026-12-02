@@ -1,13 +1,9 @@
 import { NextResponse } from 'next/server';
 import dbConnect from '@/lib/db';
-import Post from '@/models/Post';
 
 export async function GET() {
     try {
-        await dbConnect();
-
-        // Clear existing posts
-        await Post.deleteMany({});
+        const db = dbConnect();
 
         const samplePosts = [
             {
@@ -20,10 +16,10 @@ export async function GET() {
                 author: 'Alex Sterling',
             },
             {
-                title: 'Why MongoDB is Great for Portfolios',
-                slug: 'mongodb-for-portfolios',
-                excerpt: 'Flexible schema and easy scaling make MongoDB a top choice for portfolio sites.',
-                content: '# Why MongoDB?\n\nMongoDB offers a document-oriented approach that is perfect for content...',
+                title: 'Why SQLite Works for Portfolios',
+                slug: 'sqlite-for-portfolios',
+                excerpt: 'SQLite offers a simple, reliable database for content-focused portfolio sites.',
+                content: '# Why SQLite?\n\nSQLite keeps portfolio data simple and reliable without requiring a separate database server...',
                 coverImage: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c',
                 date: new Date(),
                 author: 'Alex Sterling',
@@ -39,9 +35,29 @@ export async function GET() {
             },
         ];
 
-        await Post.insertMany(samplePosts);
+        const insertPost = db.prepare(`
+            INSERT OR IGNORE INTO posts (
+                title, slug, excerpt, content, coverImage, date, author, seoTitle, seoDescription
+            ) VALUES (
+                @title, @slug, @excerpt, @content, @coverImage, @date, @author, NULL, NULL
+            )
+        `);
+        const seedPosts = db.transaction(() => {
+            let inserted = 0;
+            for (const post of samplePosts) {
+                inserted += insertPost.run({
+                    ...post,
+                    date: post.date.toISOString(),
+                }).changes;
+            }
+            return inserted;
+        });
+        const inserted = seedPosts();
 
-        return NextResponse.json({ message: 'Database seeded successfully', posts: samplePosts });
+        return NextResponse.json({
+            message: `Database seeded successfully; ${inserted} new posts added.`,
+            inserted,
+        });
     } catch (error) {
         console.error('Seeding error:', error);
         return NextResponse.json({ error: 'Failed to seed database' }, { status: 500 });

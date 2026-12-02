@@ -4,6 +4,9 @@
 /node_modules
 /.pnp
 .pnp.*
+/data/*.sqlite
+/data/*.sqlite-shm
+/data/*.sqlite-wal
 .yarn/*
 !.yarn/patches
 !.yarn/plugins

@@ -21,9 +21,9 @@
   --color-text-muted: #737373;
   --color-text-inverse: #ffffff;
 
-  --color-brand-primary: #4338ca;
-  --color-brand-primary-hover: #3730a3;
-  --color-brand-primary-light: #eef2ff;
+  --color-brand-primary: #00A651;
+  --color-brand-primary-hover: #008C45;
+  --color-brand-primary-light: #E8F7EF;
   --color-brand-accent: #b45309;
   --color-brand-accent-hover: #92400e;
   --color-brand-accent-light: #fffbeb;
@@ -45,9 +45,10 @@
   --color-text-muted: #737373;
   --color-text-inverse: #0a0a0a;
 
-  --color-brand-primary: #818cf8;
-  --color-brand-primary-hover: #a5b4fc;
-  --color-brand-primary-light: #1e1b4b;
+  /* eSewa Inspired Green - Dark Mode */
+  --color-brand-primary: #22C55E;
+  --color-brand-primary-hover: #4ADE80;
+  --color-brand-primary-light: #123D29;
   --color-brand-accent: #fbbf24;
   --color-brand-accent-hover: #fcd34d;
   --color-brand-accent-light: #451a03;

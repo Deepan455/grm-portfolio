@@ -1,29 +1,21 @@
 import { updatePost } from '@/actions/post';
 import PostForm from '@/components/admin/PostForm';
-import dbConnect from '@/lib/db';
-import Post from '@/models/Post';
+import { getPostById } from '@/lib/posts';
 import { notFound } from 'next/navigation';
 
 interface Props {
     params: Promise<{ id: string }>;
 }
 
-async function getPost(id: string) {
-    await dbConnect();
-    const post = await Post.findById(id).lean();
-    if (!post) return null;
-    return JSON.parse(JSON.stringify(post));
-}
-
 export default async function EditPostPage(props: Props) {
     const params = await props.params;
-    const post = await getPost(params.id);
+    const post = getPostById(params.id);
 
     if (!post) {
         notFound();
     }
 
-    const updatePostWithId = updatePost.bind(null, post._id);
+    const updatePostWithId = updatePost.bind(null, String(post.id));
 
     return (
         <div className="min-h-screen bg-slate-50 dark:bg-zinc-950 p-8 pt-24">

@@ -1,14 +1,15 @@
 'use server';
 
-import dbConnect from '@/lib/db';
-import Post from '@/models/Post';
+import {
+    createPost as createSQLitePost,
+    deletePost as deleteSQLitePost,
+    updatePost as updateSQLitePost,
+} from '@/lib/posts';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { saveImage } from '@/lib/upload';
 
 export async function createPost(formData: FormData) {
-    await dbConnect();
-
     const title = formData.get('title') as string;
     const slug = formData.get('slug') as string;
     const excerpt = formData.get('excerpt') as string;
@@ -30,16 +31,16 @@ export async function createPost(formData: FormData) {
         throw new Error('Missing required fields');
     }
 
-    await Post.create({
+    createSQLitePost({
         title,
         slug,
         excerpt,
         content,
         coverImage,
         author,
-        seoTitle,
-        seoDescription,
-        date: new Date(),
+        seoTitle: seoTitle || null,
+        seoDescription: seoDescription || null,
+        date: new Date().toISOString(),
     });
 
     revalidatePath('/blog');
@@ -48,8 +49,6 @@ export async function createPost(formData: FormData) {
 }
 
 export async function updatePost(id: string, formData: FormData) {
-    await dbConnect();
-
     const title = formData.get('title') as string;
     const slug = formData.get('slug') as string;
     const excerpt = formData.get('excerpt') as string;
@@ -71,15 +70,15 @@ export async function updatePost(id: string, formData: FormData) {
         throw new Error('Missing required fields');
     }
 
-    await Post.findByIdAndUpdate(id, {
+    updateSQLitePost(id, {
         title,
         slug,
         excerpt,
         content,
         coverImage,
         author,
-        seoTitle,
-        seoDescription,
+        seoTitle: seoTitle || null,
+        seoDescription: seoDescription || null,
     });
 
     revalidatePath('/blog');
@@ -89,9 +88,7 @@ export async function updatePost(id: string, formData: FormData) {
 }
 
 export async function deletePost(id: string) {
-    await dbConnect();
-
-    await Post.findByIdAndDelete(id);
+    deleteSQLitePost(id);
 
     revalidatePath('/blog');
     revalidatePath('/admin');
