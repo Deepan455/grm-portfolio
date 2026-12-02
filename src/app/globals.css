@@ -289,10 +289,28 @@ body {
   to { opacity: 1; transform: scale(1); }
 }
 
+@keyframes hero-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-16px); }
+}
+
+@keyframes hero-drift-left {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(180px); }
+}
+
+@keyframes hero-drift-right {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-180px); }
+}
+
 .animate-fade-in { animation: fade-in var(--transition-slow) ease-out forwards; }
 .animate-fade-in-up { animation: fade-in-up var(--transition-slow) ease-out forwards; }
 .animate-slide-in-right { animation: slide-in-right var(--transition-slow) ease-out forwards; }
 .animate-scale-in { animation: scale-in var(--transition-normal) ease-out forwards; }
+.animate-hero-float { animation: hero-float 6s ease-in-out infinite; }
+.animate-hero-drift-left { animation: hero-drift-left 12s ease-in-out infinite; }
+.animate-hero-drift-right { animation: hero-drift-right 13s ease-in-out infinite; }
 
 /* Stagger delays */
 .delay-1 { animation-delay: 100ms; }
