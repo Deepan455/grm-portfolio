@@ -13,7 +13,6 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
     const [theme, setTheme] = useState<Theme>("light");
-    const [mounted, setMounted] = useState(false);
 
     useEffect(() => {
         // Check localStorage or system preference
@@ -21,6 +20,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
 
         if (savedTheme) {
+            // eslint-disable-next-line react-hooks/set-state-in-effect
             setTheme(savedTheme);
             if (savedTheme === "dark") {
                 document.documentElement.classList.add("dark");
@@ -34,7 +34,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
             setTheme("light");
             document.documentElement.classList.remove("dark");
         }
-        setMounted(true);
     }, []);
 
     const toggleTheme = () => {

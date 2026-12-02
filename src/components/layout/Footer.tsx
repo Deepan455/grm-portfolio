@@ -1,21 +1,154 @@
+import Link from 'next/link';
+import { brand } from '@/lib/brand';
+
 export default function Footer() {
-    return (
-        <footer className="bg-white dark:bg-zinc-950 border-t border-slate-200 dark:border-zinc-800 mt-auto transition-colors duration-300">
-            <div className="max-w-7xl mx-auto py-12 px-4 sm:px-6 md:flex md:items-center md:justify-between lg:px-8">
-                <div className="flex justify-center space-x-6 md:order-2">
-                    <a href="https://www.linkedin.com/in/Shekhar-Khadka-886349246/" target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-slate-500 dark:hover:text-zinc-400">
-                        <span className="sr-only">LinkedIn</span>
-                        <svg className="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                        </svg>
-                    </a>
-                </div>
-                <div className="mt-8 md:mt-0 md:order-1">
-                    <p className="text-center text-base text-slate-400 dark:text-zinc-500">
-                        &copy; {new Date().getFullYear()} Shekhar Khadka. All rights reserved.
-                    </p>
-                </div>
+  const currentYear = new Date().getFullYear();
+
+  const footerLinks = {
+    work: [
+      { name: 'All Projects', href: '/work' },
+      { name: 'Products', href: '/products' },
+      { name: 'Services', href: '/services' },
+    ],
+    learn: [
+      { name: 'About', href: '/about' },
+      { name: 'Insights', href: '/insights' },
+      { name: 'Contact', href: '/contact' },
+    ],
+    connect: [
+      { name: 'LinkedIn', href: brand.contact.linkedin, external: true },
+      { name: 'GitHub', href: brand.contact.github, external: true },
+      { name: 'Twitter', href: brand.contact.twitter, external: true },
+      { name: 'Email', href: `mailto:${brand.contact.email}`, external: true },
+    ],
+  };
+
+  return (
+    <footer className="bg-surface border-t border-border" role="contentinfo">
+      <div className="max-w-[80rem] mx-auto px-4 sm:px-6 lg:px-12">
+        <div className="py-16 lg:py-24 grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+          {/* Brand column */}
+          <div className="lg:col-span-1">
+            <Link href="/" className="flex items-center gap-2 mb-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-md" aria-label={`${brand.name} — Home`}>
+              <span className="text-xl font-bold tracking-tight text-text-primary">
+                {brand.name.split(' ')[0]}
+              </span>
+              <span className="text-xl font-light tracking-tight text-text-muted">
+                {brand.name.split(' ').slice(1).join(' ')}
+              </span>
+            </Link>
+            <p className="text-body-md text-text-secondary leading-relaxed mb-6 max-w-xs">
+              {brand.positioning.primary}
+            </p>
+            <div className="flex items-center gap-4">
+              <a
+                href={brand.contact.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-text-muted hover:text-brand-primary transition-colors duration-200"
+                aria-label="LinkedIn"
+              >
+                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                </svg>
+              </a>
+              <a
+                href={brand.contact.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-text-muted hover:text-brand-primary transition-colors duration-200"
+                aria-label="GitHub"
+              >
+                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                </svg>
+              </a>
+              <a
+                href={brand.contact.twitter}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-text-muted hover:text-brand-primary transition-colors duration-200"
+                aria-label="Twitter"
+              >
+                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z" />
+                </svg>
+              </a>
             </div>
-        </footer>
-    );
+          </div>
+
+          {/* Work column */}
+          <nav aria-label="Work">
+            <h3 className="text-label text-text-primary mb-4">Work</h3>
+            <ul className="space-y-3">
+              {footerLinks.work.map((link) => (
+                <li key={link.name}>
+                  <Link
+                    href={link.href}
+                    className="text-body-sm text-text-secondary hover:text-brand-primary transition-colors duration-200"
+                  >
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Learn column */}
+          <nav aria-label="Learn">
+            <h3 className="text-label text-text-primary mb-4">Learn</h3>
+            <ul className="space-y-3">
+              {footerLinks.learn.map((link) => (
+                <li key={link.name}>
+                  <Link
+                    href={link.href}
+                    className="text-body-sm text-text-secondary hover:text-brand-primary transition-colors duration-200"
+                  >
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Connect column */}
+          <nav aria-label="Connect">
+            <h3 className="text-label text-text-primary mb-4">Connect</h3>
+            <ul className="space-y-3">
+              {footerLinks.connect.map((link) => (
+                <li key={link.name}>
+                  <a
+                    href={link.href}
+                    target={link.external ? '_blank' : undefined}
+                    rel={link.external ? 'noopener noreferrer' : undefined}
+                    className="text-body-sm text-text-secondary hover:text-brand-primary transition-colors duration-200 flex items-center gap-2"
+                  >
+                    {link.name}
+                    {link.external && (
+                      <svg className="w-3.5 h-3.5 text-text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                      </svg>
+                    )}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+
+        {/* Bottom bar */}
+        <div className="border-t border-border pt-6 pb-8 lg:pb-6">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <p className="text-body-sm text-text-muted">
+              &copy; {currentYear} {brand.name}. All rights reserved.
+            </p>
+            <div className="flex items-center gap-6 text-body-sm text-text-muted">
+              <Link href="/privacy" className="hover:text-brand-primary transition-colors">Privacy</Link>
+              <Link href="/terms" className="hover:text-brand-primary transition-colors">Terms</Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
 }

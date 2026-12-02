@@ -7,7 +7,7 @@ const ADMIN_USER = 'admin';
 const ADMIN_PASS = 'Genz@2000'; // In a real app, use environment variables
 const SESSION_COOKIE_NAME = 'admin_session';
 
-export async function login(prevState: any, formData: FormData) {
+export async function login(prevState: { error?: string } | undefined, formData: FormData) {
     const username = formData.get('username') as string;
     const password = formData.get('password') as string;
 

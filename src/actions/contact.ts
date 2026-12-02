@@ -4,7 +4,7 @@ import dbConnect from '@/lib/db';
 import Message from '@/models/Message';
 import { sendEmail } from '@/lib/email';
 
-export async function submitContactForm(prevState: any, formData: FormData) {
+export async function submitContactForm(prevState: { error?: string; success?: string } | undefined, formData: FormData) {
     await dbConnect();
 
     const firstName = formData.get('firstName') as string;

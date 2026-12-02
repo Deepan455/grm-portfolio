@@ -19,7 +19,7 @@ function SubmitButton() {
 }
 
 export default function ContactForm() {
-    const [state, formAction] = useActionState(submitContactForm, null);
+    const [state, formAction] = useActionState(submitContactForm, undefined);
 
     return (
         <form action={formAction} className="space-y-6">

@@ -1,0 +1,9 @@
+export { Hero } from './Hero';
+export { FeaturedWork } from './FeaturedWork';
+export { FeaturedProducts } from './FeaturedProducts';
+export { ServicesOverview } from './ServicesOverview';
+export { Process } from './Process';
+export { AboutPreview } from './AboutPreview';
+export { CTA } from './CTA';
+export { TechStack } from './TechStack';
+export { Testimonials } from './Testimonials';

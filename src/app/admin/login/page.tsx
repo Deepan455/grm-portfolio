@@ -19,7 +19,7 @@ function SubmitButton() {
 }
 
 export default function LoginPage() {
-    const [state, formAction] = useActionState(login, null);
+    const [state, formAction] = useActionState(login, undefined);
 
     return (
         <div className="min-h-screen bg-slate-50 dark:bg-zinc-950 flex items-center justify-center p-4">
