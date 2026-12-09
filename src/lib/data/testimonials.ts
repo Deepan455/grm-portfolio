@@ -1,7 +1,7 @@
 /**
  * Testimonials / Social Proof Data
- * Genuine client testimonials and professional recommendations
- * Update this file to add/modify testimonials
+ * Starter records used to seed admin-managed SQLite content.
+ * Publish only genuine client testimonials and professional recommendations.
  * NEVER invent testimonials or client identities
  */
 

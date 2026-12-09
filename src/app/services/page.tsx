@@ -3,8 +3,10 @@ import Link from 'next/link';
 import { SectionHeader, Container } from '@/components/ui/Section';
 import { Button, ArrowRightIcon } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
-import { allServices } from '@/lib/data/services';
+import { getManagedContent } from '@/lib/managed-content';
 import { brand } from '@/lib/brand';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Services',
@@ -45,6 +47,8 @@ const serviceIcons = {
 };
 
 export default function ServicesPage() {
+  const allServices = getManagedContent('services');
+
   return (
     <div className="bg-background text-text-primary min-h-screen">
       {/* Hero */}
@@ -88,10 +92,7 @@ export default function ServicesPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {allServices.map((service) => (
               <article key={service.slug} className="group">
-                <Link
-                  href={service.ctaHref}
-                  className="block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-2xl"
-                >
+                <div className="block h-full rounded-2xl focus-within:ring-2 focus-within:ring-brand-primary focus-within:ring-offset-2">
                   <div className="bg-surface border border-border rounded-2xl p-6 lg:p-8 h-full hover:border-brand-primary transition-colors flex flex-col">
                     {/* Header */}
                     <div className="flex items-start gap-4 mb-6">
@@ -103,7 +104,9 @@ export default function ServicesPage() {
                           {service.category}
                         </Badge>
                         <h3 className="text-heading-lg font-bold text-text-primary group-hover:text-brand-primary transition-colors">
-                          {service.name}
+                          <Link href={service.ctaHref} className="focus-visible:outline-none focus-visible:underline">
+                            {service.name}
+                          </Link>
                         </h3>
                       </div>
                     </div>
@@ -162,7 +165,7 @@ export default function ServicesPage() {
                       <Link href={service.ctaHref}>{service.ctaText}</Link>
                     </Button>
                   </div>
-                </Link>
+                </div>
               </article>
             ))}
           </div>

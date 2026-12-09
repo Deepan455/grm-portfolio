@@ -1,3 +1,5 @@
+import { businessStockImages } from '@/lib/data/stock-images';
+
 export interface BusinessLink {
   label: string;
   href: string;
@@ -6,6 +8,7 @@ export interface BusinessLink {
 export interface SharkTankBusiness {
   slug: string;
   companyName: string;
+  logo?: string | null;
   website: string;
   industry: string;
   businessCategory: string;
@@ -45,7 +48,7 @@ export interface SharkTankBusiness {
     channel: string;
     url: string;
   } | null;
-  demo: true;
+  demo: boolean;
   relatedLinks: BusinessLink[];
 }
 
@@ -53,6 +56,7 @@ export const sharkTankBusinesses: SharkTankBusiness[] = [
   {
     slug: 'freshfold',
     companyName: 'FreshFold',
+    logo: businessStockImages.freshfold,
     website: 'https://example.com/freshfold',
     industry: 'Consumer Goods',
     businessCategory: 'Food & Kitchen',
@@ -101,6 +105,7 @@ export const sharkTankBusinesses: SharkTankBusiness[] = [
   {
     slug: 'trailglow',
     companyName: 'TrailGlow',
+    logo: businessStockImages.trailglow,
     website: 'https://example.com/trailglow',
     industry: 'Outdoor Equipment',
     businessCategory: 'Outdoor & Recreation',
@@ -149,6 +154,7 @@ export const sharkTankBusinesses: SharkTankBusiness[] = [
   {
     slug: 'deskbloom',
     companyName: 'DeskBloom',
+    logo: businessStockImages.deskbloom,
     website: 'https://example.com/deskbloom',
     industry: 'Home & Garden',
     businessCategory: 'Home & Garden',
@@ -191,6 +197,7 @@ export const sharkTankBusinesses: SharkTankBusiness[] = [
   {
     slug: 'cleansip',
     companyName: 'CleanSip',
+    logo: businessStockImages.cleansip,
     website: 'https://example.com/cleansip',
     industry: 'Consumer Health',
     businessCategory: 'Health & Wellness',
@@ -233,6 +240,7 @@ export const sharkTankBusinesses: SharkTankBusiness[] = [
   {
     slug: 'pawsense',
     companyName: 'PawSense',
+    logo: businessStockImages.pawsense,
     website: 'https://example.com/pawsense',
     industry: 'Pet Technology',
     businessCategory: 'Pet Products',
@@ -275,6 +283,7 @@ export const sharkTankBusinesses: SharkTankBusiness[] = [
   {
     slug: 'looplane',
     companyName: 'LoopLane',
+    logo: businessStockImages.looplane,
     website: 'https://example.com/looplane',
     industry: 'Home Organization',
     businessCategory: 'Home & Lifestyle',
@@ -317,6 +326,7 @@ export const sharkTankBusinesses: SharkTankBusiness[] = [
   {
     slug: 'embersafe',
     companyName: 'EmberSafe',
+    logo: businessStockImages.embersafe,
     website: 'https://example.com/embersafe',
     industry: 'Home Safety',
     businessCategory: 'Safety & Security',
@@ -359,6 +369,7 @@ export const sharkTankBusinesses: SharkTankBusiness[] = [
   {
     slug: 'snapserve',
     companyName: 'SnapServe',
+    logo: businessStockImages.snapserve,
     website: 'https://example.com/snapserve',
     industry: 'Food Service',
     businessCategory: 'Food & Beverage',
@@ -401,6 +412,7 @@ export const sharkTankBusinesses: SharkTankBusiness[] = [
   {
     slug: 'solarnest',
     companyName: 'SolarNest',
+    logo: businessStockImages.solarnest,
     website: 'https://example.com/solarnest',
     industry: 'Renewable Energy',
     businessCategory: 'Energy & Sustainability',
@@ -443,6 +455,7 @@ export const sharkTankBusinesses: SharkTankBusiness[] = [
   {
     slug: 'brightsteps',
     companyName: 'BrightSteps',
+    logo: businessStockImages.brightsteps,
     website: 'https://example.com/brightsteps',
     industry: 'Educational Products',
     businessCategory: 'Education & Toys',
@@ -485,6 +498,7 @@ export const sharkTankBusinesses: SharkTankBusiness[] = [
   {
     slug: 'aquapure',
     companyName: 'AquaPure Countertop',
+    logo: businessStockImages.aquapure,
     website: 'https://example.com/aquapure',
     industry: 'Home Appliances',
     businessCategory: 'Home & Kitchen',
@@ -527,6 +541,7 @@ export const sharkTankBusinesses: SharkTankBusiness[] = [
   {
     slug: 'cloudnine',
     companyName: 'CloudNine Sleep',
+    logo: businessStockImages.cloudnine,
     website: 'https://example.com/cloudnine',
     industry: 'Sleep & Wellness',
     businessCategory: 'Health & Wellness',
@@ -569,6 +584,7 @@ export const sharkTankBusinesses: SharkTankBusiness[] = [
   {
     slug: 'fitform',
     companyName: 'FitForm',
+    logo: businessStockImages.fitform,
     website: 'https://example.com/fitform',
     industry: 'Fitness Equipment',
     businessCategory: 'Fitness & Lifestyle',

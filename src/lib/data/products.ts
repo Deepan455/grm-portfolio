@@ -2,8 +2,10 @@
  * Digital Products Data
  * Core commercial offerings - courses, templates, tools, and digital assets
  * This is the primary revenue engine - showcase prominently
- * Update this file to add/modify products
+ * Starter records used to seed admin-managed SQLite content.
  */
+
+import { productStockImages } from '@/lib/data/stock-images';
 
 export interface Product {
   id: string;
@@ -55,15 +57,9 @@ The curriculum covers:
 - Weeks 7-8: Scaling systems & automation (so it grows without you)
 
 Includes: Notion workspace, email sequences, sales page templates, launch calendar, pricing calculator, and lifetime access to all future cohorts.`,
-    logo: '/products/dpm/logo.svg',
-    screenshot: '/products/dpm/hero.jpg',
-    gallery: [
-      '/products/dpm/curriculum.jpg',
-      '/products/dpm/community.jpg',
-      '/products/dpm/student-results.jpg',
-      '/products/dpm/templates.jpg',
-      '/products/dpm/launch-dashboard.jpg',
-    ],
+    logo: productStockImages['prod-1'].logo,
+    screenshot: productStockImages['prod-1'].screenshot,
+    gallery: productStockImages['prod-1'].gallery,
     category: 'Course',
     targetAudience: 'Creators, experts, coaches, consultants wanting to productize their knowledge',
     problemSolved: 'Eliminates the guesswork in digital product creation. Provides a step-by-step system with templates, community, and live coaching — so you launch successfully the first time.',
@@ -107,15 +103,9 @@ Three specialized versions included:
 - **Course Edition**: Curriculum builder, student tracker, launch calendar, affiliate manager
 
 All versions share the core: content calendar, idea capture, production pipeline, revenue dashboard, quarterly planner.`,
-    logo: '/products/creator-toolkit/logo.svg',
-    screenshot: '/products/creator-toolkit/hero.jpg',
-    gallery: [
-      '/products/creator-toolkit/dashboard.jpg',
-      '/products/creator-toolkit/content-calendar.jpg',
-      '/products/creator-toolkit/sponsor-crm.jpg',
-      '/products/creator-toolkit/revenue-tracker.jpg',
-      '/products/creator-toolkit/youtube-edition.jpg',
-    ],
+    logo: productStockImages['prod-2'].logo,
+    screenshot: productStockImages['prod-2'].screenshot,
+    gallery: productStockImages['prod-2'].gallery,
     category: 'Template',
     targetAudience: 'Content creators on YouTube, newsletters, podcasts, social media',
     problemSolved: 'Replaces 5+ disconnected tools with one unified workspace. Saves 5+ hours/week on admin. Provides clarity on what\'s working (and what\'s not) with built-in analytics.',
@@ -159,13 +149,9 @@ Engagement includes:
 - Month 3: Scale — advanced segmentation, paid acquisition tests, sponsor pipeline, systems handoff
 
 Limited to 5 clients per quarter. Application required.`,
-    logo: '/products/nge/logo.svg',
-    screenshot: '/products/nge/hero.jpg',
-    gallery: [
-      '/products/nge/client-dashboard.jpg',
-      '/products/nge/content-system.jpg',
-      '/products/nge/sponsor-pipeline.jpg',
-    ],
+    logo: productStockImages['prod-3'].logo,
+    screenshot: productStockImages['prod-3'].screenshot,
+    gallery: productStockImages['prod-3'].gallery,
     category: 'Coaching',
     targetAudience: 'Creators with 1K+ subscribers ready to scale to 10K+ and monetize',
     problemSolved: 'Removes the execution burden of newsletter growth. Expert strategy + done-for-you implementation = faster results without the learning curve.',
@@ -215,13 +201,9 @@ This free 7-day email course teaches the complete methodology:
 Includes the Audience Building Canvas (Notion template), platform selection guide, and access to the private Discord community (2,000+ members).
 
 This is my top-of-funnel product — the gateway to everything else. High value, zero cost, builds trust at scale.`,
-    logo: '/products/aff/logo.svg',
-    screenshot: '/products/aff/hero.jpg',
-    gallery: [
-      '/products/aff/email-sequence.jpg',
-      '/products/aff/canvas.jpg',
-      '/products/aff/community.jpg',
-    ],
+    logo: productStockImages['prod-4'].logo,
+    screenshot: productStockImages['prod-4'].screenshot,
+    gallery: productStockImages['prod-4'].gallery,
     category: 'Course',
     targetAudience: 'Aspiring creators, early-stage entrepreneurs, professionals building personal brands',
     problemSolved: 'Prevents months of wasted effort building unwanted products. Teaches the strategic foundation that makes everything else easier.',
@@ -268,14 +250,9 @@ Not a fluff piece — hard data on:
 Sponsored by: ConvertKit, Beehiiv, Kajabi, Notion, Riverside, and 10+ other creator tools. Their sponsorship covers production — the report remains free and unbiased.
 
 Used by: creators planning their year, investors evaluating opportunities, brands building creator programs, tools building for creators.`,
-    logo: '/products/cer/logo.svg',
-    screenshot: '/products/cer/hero.jpg',
-    gallery: [
-      '/products/cer/cover.jpg',
-      '/products/cer/revenue-benchmarks.jpg',
-      '/products/cer/platform-trends.jpg',
-      '/products/cer/tool-rankings.jpg',
-    ],
+    logo: productStockImages['prod-5'].logo,
+    screenshot: productStockImages['prod-5'].screenshot,
+    gallery: productStockImages['prod-5'].gallery,
     category: 'Template',
     targetAudience: 'Creators, investors, brands, builder tools — anyone in the creator economy',
     problemSolved: 'Replaces guesswork with data. The only independent, creator-sourced benchmark report in the industry.',
@@ -320,14 +297,9 @@ Currently in private beta: 200 creators, 50 brands, 120+ campaigns completed, $5
 Tech: Next.js, TypeScript, PostgreSQL, Prisma, Stripe Connect, Tailwind, Vercel.
 
 This is my bet on the infrastructure layer of the creator economy. The product for the products.`,
-    logo: '/products/bpm/logo.svg',
-    screenshot: '/products/bpm/hero.jpg',
-    gallery: [
-      '/products/bpm/creator-dashboard.jpg',
-      '/products/bpm/brand-campaign.jpg',
-      '/products/bpm/matching-algorithm.jpg',
-      '/products/bpm/analytics.jpg',
-    ],
+    logo: productStockImages['prod-6'].logo,
+    screenshot: productStockImages['prod-6'].screenshot,
+    gallery: productStockImages['prod-6'].gallery,
     category: 'Tool',
     targetAudience: 'Mid-tier creators (10K-100K) and brands targeting niche audiences',
     problemSolved: 'Eliminates the cold-email grind for creators. Gives brands access to verified niche creators they can\'t find on Instagram/TikTok marketplaces.',

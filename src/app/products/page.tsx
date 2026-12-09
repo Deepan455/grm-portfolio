@@ -4,8 +4,10 @@ import Image from 'next/image';
 import { Container } from '@/components/ui/Section';
 import { Button, ExternalLinkIcon } from '@/components/ui/Button';
 import { Badge, StatusBadge } from '@/components/ui/Badge';
-import { allProducts, liveProducts, featuredProducts } from '@/lib/data/products';
+import { getManagedContent } from '@/lib/managed-content';
 import { brand } from '@/lib/brand';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Products',
@@ -20,6 +22,10 @@ export const metadata: Metadata = {
 const categories = ['Course', 'Template', 'Tool', 'Community', 'Bundle', 'Coaching', 'Other'] as const;
 
 export default function ProductsPage() {
+  const allProducts = getManagedContent('products');
+  const liveProducts = allProducts.filter((product) => product.status === 'Live');
+  const featuredProducts = allProducts.filter((product) => product.featured);
+
   return (
     <div className="bg-background text-text-primary min-h-screen">
       {/* Hero */}
@@ -78,7 +84,7 @@ export default function ProductsPage() {
               </div>
               <h2 className="text-heading-lg font-bold text-text-primary mb-4">No products yet</h2>
               <p className="text-body-lg text-text-secondary mb-8 max-w-md mx-auto">
-                Add your real products to <code className="bg-surface px-2 py-1 rounded text-brand-primary">src/lib/data/products.ts</code>. Each product should include a clear value proposition, target audience, problem solved, key capabilities, pricing model, and current status.
+                Add a product from the admin panel to make it appear here.
               </p>
             </div>
           ) : (
@@ -90,11 +96,7 @@ export default function ProductsPage() {
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
                     {[...featuredProducts, ...liveProducts.filter(p => !featuredProducts.includes(p))].map((product) => (
                       <article key={product.slug} className="group">
-                        <Link
-                          href={product.websiteUrl || `/products/${product.slug}`}
-                          className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-2xl overflow-hidden"
-                          aria-label={`View product: ${product.name}`}
-                        >
+                        <div className="block overflow-hidden rounded-2xl">
                           <div className="relative aspect-video overflow-hidden rounded-xl bg-surface">
                             {product.screenshot ? (
                               <Image
@@ -156,7 +158,12 @@ export default function ProductsPage() {
                               )}
                               <div className="min-w-0">
                                 <h3 className="text-heading-sm font-bold text-text-primary group-hover:text-brand-primary transition-colors truncate">
-                                  {product.name}
+                                  <Link
+                                    href={product.websiteUrl || `/products/${product.slug}`}
+                                    className="focus-visible:outline-none focus-visible:underline"
+                                  >
+                                    {product.name}
+                                  </Link>
                                 </h3>
                                 <p className="text-body-sm text-text-secondary truncate">{product.tagline}</p>
                               </div>
@@ -210,7 +217,7 @@ export default function ProductsPage() {
                               )}
                             </div>
                           </div>
-                        </Link>
+                        </div>
                       </article>
                     ))}
                   </div>
@@ -223,11 +230,7 @@ export default function ProductsPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
                   {allProducts.map((product) => (
                     <article key={product.slug} className="group">
-                      <Link
-                        href={product.websiteUrl || `/products/${product.slug}`}
-                        className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-2xl overflow-hidden"
-                        aria-label={`View product: ${product.name}`}
-                      >
+                      <div className="block overflow-hidden rounded-2xl">
                         <div className="relative aspect-video overflow-hidden rounded-xl bg-surface">
                           {product.screenshot ? (
                             <Image
@@ -264,7 +267,12 @@ export default function ProductsPage() {
                             )}
                             <div className="min-w-0">
                               <h3 className="text-heading-sm font-bold text-text-primary group-hover:text-brand-primary transition-colors truncate">
-                                {product.name}
+                                <Link
+                                  href={product.websiteUrl || `/products/${product.slug}`}
+                                  className="focus-visible:outline-none focus-visible:underline"
+                                >
+                                  {product.name}
+                                </Link>
                               </h3>
                               <p className="text-body-sm text-text-secondary truncate">{product.tagline}</p>
                             </div>
@@ -302,7 +310,7 @@ export default function ProductsPage() {
                             )}
                           </div>
                         </div>
-                      </Link>
+                      </div>
                     </article>
                   ))}
                 </div>

@@ -1,13 +1,14 @@
-'use client';
-
 import Link from 'next/link';
 import Image from 'next/image';
 import { Button, ExternalLinkIcon } from '@/components/ui/Button';
 import { Badge, StatusBadge } from '@/components/ui/Badge';
 import { Section, SectionHeader } from '@/components/ui/Section';
-import { featuredProducts, liveProducts } from '@/lib/data/products';
+import { getManagedContent } from '@/lib/managed-content';
 
-export function FeaturedProducts() {
+export async function FeaturedProducts() {
+  const products = getManagedContent('products');
+  const featuredProducts = products.filter((product) => product.featured);
+  const liveProducts = products.filter((product) => product.status === 'Live');
   const displayProducts = featuredProducts.length > 0 ? featuredProducts : liveProducts.slice(0, 3);
 
   if (displayProducts.length === 0) {
@@ -35,11 +36,7 @@ export function FeaturedProducts() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
         {displayProducts.map((product) => (
           <article key={product.slug} className="group relative">
-            <Link
-              href={product.websiteUrl || `/products/${product.slug}`}
-              className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-2xl overflow-hidden"
-              aria-label={`View product: ${product.name}`}
-            >
+            <div className="block overflow-hidden rounded-2xl">
               <div className="relative aspect-video overflow-hidden rounded-xl bg-surface">
                 {product.screenshot ? (
                   <Image
@@ -104,7 +101,12 @@ export function FeaturedProducts() {
                   )}
                   <div className="min-w-0">
                     <h3 className="text-heading-sm font-bold text-text-primary truncate group-hover:text-brand-primary transition-colors">
-                      {product.name}
+                      <Link
+                        href={product.websiteUrl || `/products/${product.slug}`}
+                        className="focus-visible:outline-none focus-visible:underline"
+                      >
+                        {product.name}
+                      </Link>
                     </h3>
                     <p className="text-body-sm text-text-secondary truncate">{product.tagline}</p>
                   </div>
@@ -158,7 +160,7 @@ export function FeaturedProducts() {
                   )}
                 </div>
               </div>
-            </Link>
+            </div>
           </article>
         ))}
       </div>

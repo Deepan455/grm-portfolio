@@ -1,31 +1,29 @@
 import Link from 'next/link';
 import { getPosts, type PostRecord } from '@/lib/posts';
+import { getMessages } from '@/lib/messages';
 import { deletePost } from '@/actions/post';
-import { logout } from '@/actions/auth';
 
 // Force dynamic rendering
 export const dynamic = 'force-dynamic';
 
 export default async function AdminPage() {
     const posts = await getPosts();
+    const unreadMessages = getMessages().filter((message) => !message.read).length;
 
     return (
         <div className="min-h-screen bg-slate-50 dark:bg-zinc-950 p-8 pt-24">
             <div className="max-w-6xl mx-auto">
                 <div className="flex justify-between items-center mb-8">
                     <h1 className="text-3xl font-bold text-slate-900 dark:text-white">Admin Dashboard</h1>
-                    <div className="flex gap-4">
-                        <form action={logout}>
-                            <button
-                                type="submit"
-                                className="px-4 py-2 rounded-lg font-medium text-slate-600 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
-                            >
-                                Sign Out
-                            </button>
-                        </form>
+                    <div className="flex items-center gap-4">
+                        {unreadMessages > 0 && (
+                            <span className="text-sm text-slate-600 dark:text-zinc-400">
+                                {unreadMessages} unread message{unreadMessages === 1 ? '' : 's'}
+                            </span>
+                        )}
                         <Link
                             href="/admin/posts/new"
-                            className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium transition-colors"
+                            className="rounded-lg bg-blue-600 px-4 py-2 font-medium text-white transition-colors hover:bg-blue-700"
                         >
                             + New Post
                         </Link>

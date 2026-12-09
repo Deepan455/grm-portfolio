@@ -1,11 +1,9 @@
-'use client';
-
 import Image from 'next/image';
 import { Section, SectionHeader } from '@/components/ui/Section';
 import { Card, CardContent } from '@/components/ui/Card';
 import { Button, ArrowRightIcon } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
-import { featuredTestimonials, allTestimonials } from '@/lib/data/testimonials';
+import { getManagedContent } from '@/lib/managed-content';
 
 const typeLabels: Record<string, string> = {
   client: 'Client',
@@ -21,7 +19,9 @@ const typeVariants: Record<string, 'brand' | 'accent' | 'success' | 'default'> =
   collaborator: 'default',
 };
 
-export function Testimonials() {
+export async function Testimonials() {
+  const allTestimonials = getManagedContent('testimonials');
+  const featuredTestimonials = allTestimonials.filter((testimonial) => testimonial.featured);
   const testimonials = featuredTestimonials.length > 0 ? featuredTestimonials : allTestimonials.slice(0, 3);
 
   if (testimonials.length === 0) {

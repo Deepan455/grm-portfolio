@@ -17,6 +17,7 @@ const geistMono = Geist_Mono({
 
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import { ConditionalFooter } from "@/components/layout/ConditionalFooter";
 import { ThemeProvider } from "@/components/theme-provider";
 import { brand } from "@/lib/brand";
 
@@ -117,7 +118,9 @@ export default function RootLayout({
           <main id="main-content" className="flex-grow">
             {children}
           </main>
-          <Footer />
+          <ConditionalFooter>
+            <Footer />
+          </ConditionalFooter>
         </ThemeProvider>
       </body>
     </html>

@@ -1,10 +1,8 @@
-'use client';
-
 import Link from 'next/link';
 import { Button, ArrowRightIcon } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { Section, SectionHeader } from '@/components/ui/Section';
-import { featuredServices } from '@/lib/data/services';
+import { getManagedContent } from '@/lib/managed-content';
 
 // Icon components for services
 const serviceIcons = {
@@ -35,7 +33,8 @@ const serviceIcons = {
   ),
 };
 
-export function ServicesOverview() {
+export async function ServicesOverview() {
+  const featuredServices = getManagedContent('services').filter((service) => service.featured);
   const services = featuredServices.length > 0 ? featuredServices : [];
 
   if (services.length === 0) {
@@ -60,10 +59,7 @@ export function ServicesOverview() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {services.map((service) => (
           <article key={service.slug} className="group">
-            <Link
-              href={service.ctaHref}
-              className="block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-2xl"
-            >
+            <div className="h-full rounded-2xl focus-within:ring-2 focus-within:ring-brand-primary focus-within:ring-offset-2">
               <div className="bg-surface border border-border rounded-2xl p-6 lg:p-8 h-full hover:border-brand-primary transition-colors flex flex-col">
                 {/* Icon */}
                 <div className="w-12 h-12 rounded-xl bg-brand-primary-light dark:bg-brand-primary-light text-brand-primary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
@@ -77,7 +73,9 @@ export function ServicesOverview() {
 
                 {/* Title */}
                 <h3 className="text-heading-sm font-bold text-text-primary mb-3 group-hover:text-brand-primary transition-colors">
-                  {service.name}
+                  <Link href={service.ctaHref} className="focus-visible:outline-none focus-visible:underline">
+                    {service.name}
+                  </Link>
                 </h3>
 
                 {/* Tagline */}
@@ -117,7 +115,7 @@ export function ServicesOverview() {
                   <Link href={service.ctaHref}>{service.ctaText}</Link>
                 </Button>
               </div>
-            </Link>
+            </div>
           </article>
         ))}
       </div>

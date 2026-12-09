@@ -5,19 +5,18 @@ import { Badge } from '@/components/ui/Badge';
 import { ExternalLinkIcon } from '@/components/ui/Button';
 import { DemoBusinessLogo } from '@/components/businesses/DemoBusinessLogo';
 import { Container } from '@/components/ui/Section';
-import { formatUsd, getSharkTankBusinessBySlug, sharkTankBusinesses } from '@/lib/data/shark-tank';
+import { formatUsd } from '@/lib/data/shark-tank';
+import { getBusinessBySlug } from '@/lib/businesses';
 
 interface Props {
   params: Promise<{ slug: string }>;
 }
 
-export function generateStaticParams() {
-  return sharkTankBusinesses.map(({ slug }) => ({ slug }));
-}
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const business = getSharkTankBusinessBySlug(slug);
+  const business = getBusinessBySlug(slug);
 
   if (!business) {
     return { title: 'Business Not Found' };
@@ -36,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BusinessDetailPage({ params }: Props) {
   const { slug } = await params;
-  const business = getSharkTankBusinessBySlug(slug);
+  const business = getBusinessBySlug(slug);
 
   if (!business) {
     notFound();
@@ -60,10 +59,8 @@ export default async function BusinessDetailPage({ params }: Props) {
         <div className="space-y-4">
           <div className="grid items-stretch gap-4 lg:grid-cols-[minmax(0,1.05fr)_minmax(20rem,0.95fr)]">
             <header className="min-w-0">
-              <div className="mb-3 flex flex-wrap items-center gap-2">
-              </div>
               <div className="mb-3 flex items-center gap-3">
-                <DemoBusinessLogo companyName={business.companyName} size="md" />
+                <DemoBusinessLogo companyName={business.companyName} logo={business.logo} size="md" />
                 <div className="min-w-0">
                   <p className="mb-1 text-xs font-medium uppercase tracking-wide text-text-muted">{business.industry}</p>
                   <h1 className="text-2xl font-extrabold tracking-tight text-text-primary sm:text-3xl">{business.companyName}</h1>
@@ -79,6 +76,11 @@ export default async function BusinessDetailPage({ params }: Props) {
                 <DetailField label="Founded" value={String(business.foundedYear)} />
                 <DetailField label="Website" value={business.website} href={business.website} />
               </dl>
+              {business.demo && (
+                <p className="mt-4 rounded-lg border border-brand-accent/20 bg-brand-accent-light/50 p-3 text-xs leading-5 text-text-secondary">
+                  Fictional profile. Any real brand logo or video is unrelated and shown only as a visual example.
+                </p>
+              )}
 
             </header>
 

@@ -1,7 +1,7 @@
 /**
  * Business Services Data
  * Consulting, partnerships, and strategic services for creators and businesses
- * Update this file to add/modify services
+ * Starter records used to seed admin-managed SQLite content.
  */
 
 export interface Service {

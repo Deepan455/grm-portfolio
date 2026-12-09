@@ -2,6 +2,8 @@ import { Metadata } from 'next';
 import { Hero, FeaturedWork, FeaturedProducts, ServicesOverview, Process, AboutPreview, CTA, TechStack, Testimonials } from '@/components/sections';
 import { brand } from '@/lib/brand';
 
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   title: brand.name,
   description: brand.description,
@@ -19,7 +21,7 @@ export default function Home() {
       <FeaturedProducts />
       <FeaturedWork />
       <ServicesOverview />
-      <Process />
+      {/* <Process /> */}
       <AboutPreview />
       <TechStack />
       <Testimonials />

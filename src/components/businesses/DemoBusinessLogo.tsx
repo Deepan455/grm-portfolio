@@ -16,9 +16,11 @@ const sizes = {
 
 export function DemoBusinessLogo({
   companyName,
+  logo,
   size = 'md',
 }: {
   companyName: string;
+  logo?: string | null;
   size?: keyof typeof sizes;
 }) {
   const nameHash = Array.from(companyName).reduce((sum, character) => sum + character.charCodeAt(0), 0);
@@ -28,14 +30,18 @@ export function DemoBusinessLogo({
     <div
       className={`relative flex shrink-0 items-center justify-center overflow-hidden border border-border bg-white p-2 shadow-sm ${sizes[size]}`}
     >
-      <Image
-        src={`https://cdn.simpleicons.org/${sampleBrand.slug}`}
-        alt={`${sampleBrand.name} logo sample, unrelated to ${companyName}`}
-        width={36}
-        height={36}
-        unoptimized
-        className="h-full w-full object-contain"
-      />
+      {logo ? (
+        <Image src={logo} alt={`${companyName} logo`} fill sizes="80px" unoptimized className="object-contain p-2" />
+      ) : (
+        <Image
+          src={`https://cdn.simpleicons.org/${sampleBrand.slug}`}
+          alt={`${sampleBrand.name} logo sample, unrelated to ${companyName}`}
+          width={36}
+          height={36}
+          unoptimized
+          className="h-full w-full object-contain"
+        />
+      )}
     </div>
   );
 }

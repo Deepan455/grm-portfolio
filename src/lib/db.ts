@@ -40,9 +40,33 @@ function createDatabase() {
             createdAt TEXT NOT NULL,
             read INTEGER NOT NULL DEFAULT 0 CHECK (read IN (0, 1))
         );
+
     `);
 
     return db;
+}
+
+function ensureBusinessTables(db: Database.Database) {
+    db.exec(`
+        CREATE TABLE IF NOT EXISTS businesses (
+            slug TEXT PRIMARY KEY,
+            data TEXT NOT NULL
+        );
+
+        CREATE TABLE IF NOT EXISTS app_state (
+            key TEXT PRIMARY KEY,
+            value TEXT NOT NULL
+        );
+
+        CREATE TABLE IF NOT EXISTS managed_content (
+            kind TEXT NOT NULL CHECK (kind IN ('products', 'services', 'testimonials')),
+            id TEXT NOT NULL,
+            slug TEXT NOT NULL,
+            data TEXT NOT NULL,
+            PRIMARY KEY (kind, id),
+            UNIQUE (kind, slug)
+        );
+    `);
 }
 
 export default function dbConnect() {
@@ -50,5 +74,6 @@ export default function dbConnect() {
         global.sqliteDb = createDatabase();
     }
 
+    ensureBusinessTables(global.sqliteDb);
     return global.sqliteDb;
 }

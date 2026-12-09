@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { getBusinesses, getBusinessesPageDescription } from '@/lib/businesses';
 import { BusinessesDirectory } from '@/components/businesses/BusinessesDirectory';
 import { Container } from '@/components/ui/Section';
 
@@ -12,7 +13,12 @@ export const metadata: Metadata = {
   },
 };
 
+export const dynamic = 'force-dynamic';
+
 export default function BusinessesPage() {
+  const businesses = getBusinesses();
+  const pageDescription = getBusinessesPageDescription();
+
   return (
     <div className="min-h-screen bg-background text-text-primary">
       <section className="relative overflow-hidden border-b border-border bg-surface py-4 sm:py-6 lg:py-12">
@@ -24,8 +30,8 @@ export default function BusinessesPage() {
             <h1 className="mb-4 text-display-md font-extrabold tracking-tight text-text-primary sm:text-display-lg">
               Businesses &amp; Products
             </h1>
-            <p className="text-body-md text-text-secondary sm:text-body-lg">
-              Explore business profiles, pitch details, review notes, and related links. Filter the dataset by country, revenue, or category.
+            <p className="whitespace-pre-line text-body-md text-text-secondary sm:text-body-lg">
+              {pageDescription}
             </p>
           </div>
         </Container>
@@ -33,7 +39,7 @@ export default function BusinessesPage() {
 
       <section className="pt-6 pb-6 lg:pt-8 lg:pb-12">
         <Container size="lg">
-          <BusinessesDirectory />
+          <BusinessesDirectory businesses={businesses} />
         </Container>
       </section>
     </div>

@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { Badge } from '@/components/ui/Badge';
 import { DemoBusinessLogo } from '@/components/businesses/DemoBusinessLogo';
-import { formatUsd, sharkTankBusinesses, type SharkTankBusiness } from '@/lib/data/shark-tank';
+import { formatUsd, type SharkTankBusiness } from '@/lib/data/shark-tank';
 
 type AmountRaisedBand = 'all' | 'under-100k' | '100k-250k' | '250k-plus' | 'none';
 type OutcomeFilter = 'all' | SharkTankBusiness['outcome'];
@@ -23,7 +23,7 @@ function matchesAmountRaisedBand(business: SharkTankBusiness, band: AmountRaised
   return amountRaised >= 250_000;
 }
 
-export function BusinessesDirectory() {
+export function BusinessesDirectory({ businesses }: { businesses: SharkTankBusiness[] }) {
   const [country, setCountry] = useState('all');
   const [category, setCategory] = useState('all');
   const [show, setShow] = useState('all');
@@ -34,26 +34,26 @@ export function BusinessesDirectory() {
   const [viewMode, setViewMode] = useState<ViewMode>('grid');
 
   const countries = useMemo(
-    () => [...new Set(sharkTankBusinesses.map((business) => business.country))].sort(),
-    [],
+    () => [...new Set(businesses.map((business) => business.country))].sort(),
+    [businesses],
   );
   const categories = useMemo(
-    () => [...new Set(sharkTankBusinesses.map((business) => business.businessCategory))].sort(),
-    [],
+    () => [...new Set(businesses.map((business) => business.businessCategory))].sort(),
+    [businesses],
   );
   const shows = useMemo(
-    () => [...new Set(sharkTankBusinesses.map((business) => business.showName))].sort(),
-    [],
+    () => [...new Set(businesses.map((business) => business.showName))].sort(),
+    [businesses],
   );
   const seasons = useMemo(
-    () => [...new Set(sharkTankBusinesses.map((business) => business.season))].sort((a, b) => a - b),
-    [],
+    () => [...new Set(businesses.map((business) => business.season))].sort((a, b) => a - b),
+    [businesses],
   );
   const investors = useMemo(
-    () => [...new Set(sharkTankBusinesses.flatMap((business) => business.investorSharkNames))].sort(),
-    [],
+    () => [...new Set(businesses.flatMap((business) => business.investorSharkNames))].sort(),
+    [businesses],
   );
-  const filteredBusinesses = sharkTankBusinesses.filter((business) => (
+  const filteredBusinesses = businesses.filter((business) => (
     (country === 'all' || business.country === country)
     && (category === 'all' || business.businessCategory === category)
     && (show === 'all' || business.showName === show)
@@ -184,7 +184,7 @@ export function BusinessesDirectory() {
         <div className="min-w-0">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm text-text-secondary" aria-live="polite">
-              Showing <span className="font-semibold text-text-primary">{filteredBusinesses.length}</span> of {sharkTankBusinesses.length} demo businesses
+              Showing <span className="font-semibold text-text-primary">{filteredBusinesses.length}</span> of {businesses.length} businesses
             </p>
             <div role="group" aria-label="Business display mode" className="inline-flex rounded-lg border border-border bg-surface p-1">
               {(['grid', 'table'] as const).map((mode) => (
@@ -223,7 +223,7 @@ export function BusinessesDirectory() {
                 <article key={business.slug} className="flex min-w-0 flex-col rounded-xl border border-border bg-surface p-4 shadow-sm">
                   <div className="mb-3">
                     <div className="mb-3 flex items-center gap-3">
-                      <DemoBusinessLogo companyName={business.companyName} size="sm" />
+                      <DemoBusinessLogo companyName={business.companyName} logo={business.logo} size="sm" />
                       <div className="min-w-0">
                         <h2 className="truncate text-base font-bold text-text-primary">{business.companyName}</h2>
                         <p className="truncate text-xs text-text-muted">{business.industry} · {business.country}</p>
